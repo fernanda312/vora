@@ -1,28 +1,37 @@
 <!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>document.documentElement.classList.add('js')</script>
 <title>VORA — Telemóveis Android e clássicos</title><meta name="description" content="VORA — telemóveis Android e clássicos em Maputo. Pagamento M-Pesa e e-Mola.">
-<link rel="stylesheet" href="style.css?v=vora4"></head><body>
+<link rel="stylesheet" href="style.css?v=vora5"></head><body>
 <header><div class="logo"><a href="index.html">VORA</a></div><nav><a class="navbtn" href="conta.html">Entrar</a><a class="navbtn alt" href="encomenda.html">Encomenda<span id="encCount"></span></a></nav></header>
 
 <section class="hero"><div class="heroin">
-<div class="herotxt"><span class="eyebrow">Novo</span>
-<h1>VORA Touch 4G. Funções inteligentes. Telemóvel pequeno.</h1>
-<p>Tudo o que precisas num telemóvel híbrido compacto: serviço na nuvem, mensagens Express Chat, Wi-Fi e ecrã tátil.</p>
-<div class="herobtns"><a class="btn" href="produto.html?id=1">Comprar — 7.499 MT</a><a class="btn ghost" href="#loja">Ver smartphones</a></div></div>
-<div class="heroimg"><img src="img/touch.jpg" alt="VORA Touch 4G com Express Chat"></div>
+<div class="herotxt"><span class="eyebrow">Novo · Skyline</span>
+<h1>Quem disse que o céu é o limite?</h1>
+<p>Selfie de 50 MP, ecrã pOLED de 144 Hz e câmara de 108 MP. Reparável em casa.</p>
+<div class="herobtns"><a class="btn" href="produto.html?id=7">Comprar — 24.999 MT</a><a class="btn ghost" href="#loja">Ver smartphones</a></div></div>
+<div class="herovideo"><video id="heroVideo" autoplay muted loop playsinline poster="" aria-label="Vídeo dos telemóveis VORA"></video></div>
 </div></section>
 <div class="strip" aria-hidden="true"><div><span>Smartphones Android</span><b>·</b><span>Clássicos 4G</span><b>·</b><span>M-Pesa e e-Mola</span><b>·</b><span>Entrega em Moçambique</span><b>·</b><span>Smartphones Android</span><b>·</b><span>Clássicos 4G</span><b>·</b><span>M-Pesa e e-Mola</span><b>·</b><span>Entrega em Moçambique</span><b>·</b></div></div>
-<section id="loja"><h2 class="rv">Smartphones</h2><p class="sub rv">Do primeiro telemóvel do teu filho ao 5G com câmara de 108 MP. Preços em meticais, pagamento M-Pesa e e-Mola.</p>
-<div class="list" id="grid"></div></section>
+
+<section id="loja">
+<div class="railhead"><div><h2 class="rv">Smartphones</h2><p class="sub rv">Desliza para ver todos. Preços em meticais, M-Pesa e e-Mola.</p></div>
+<div class="arrows"><button type="button" aria-label="Anterior" onclick="desliza('grid',-1)">←</button><button type="button" aria-label="Seguinte" onclick="desliza('grid',1)">→</button></div></div>
+<div class="rail" id="grid"></div></section>
+
 <section class="human rv"><div class="humanin">
+<span class="eyebrow">VORA</span>
 <h2>Dispositivos móveis humanos</h2>
 <p>Smartphones Android e os clássicos que toda a gente conhece — agora em Maputo, com conta, chat e encomenda dentro do site.</p>
 <div class="ph"><img src="img/human.jpg" alt="Mulher negra sentada num telemóvel VORA gigante" loading="lazy"></div>
 <div class="stats"><div><b>15</b><span>modelos</span></div><div><b>5G</b><span>e clássicos 4G</span></div><div><b>MT</b><span>M-Pesa e e-Mola</span></div></div>
 </div></section>
-<section id="classicos"><h2 class="rv">Clássicos</h2><p class="sub rv">Bateria de dias, botões de verdade e o Snake. Ícones renascidos em 4G.</p>
-<div class="list" id="grid2"></div></section>
-<section class="cats"><h2 class="rv">Explorar por categoria</h2><p class="sub rv">Escolhe por onde queres começar.</p>
+
+<section id="classicos">
+<div class="railhead"><div><h2 class="rv">Clássicos</h2><p class="sub rv">Bateria de dias, botões de verdade e o Snake. Ícones renascidos em 4G.</p></div>
+<div class="arrows"><button type="button" aria-label="Anterior" onclick="desliza('grid2',-1)">←</button><button type="button" aria-label="Seguinte" onclick="desliza('grid2',1)">→</button></div></div>
+<div class="rail" id="grid2"></div></section>
+
+<section class="cats"><div class="railhead"><div><h2 class="rv">Explorar por categoria</h2><p class="sub rv">Escolhe por onde queres começar.</p></div></div>
 <div class="catrow">
 <a class="c1 rv" href="#loja">Smartphones<small>Android e 5G</small></a>
 <a class="c2 rv" href="#classicos">Clássicos<small>4G e flip</small></a>
@@ -32,9 +41,11 @@
 
 <footer><div class="logo">VORA</div><p>Telemóveis Android e clássicos · Maputo · M-Pesa e e-Mola</p>
 <p class="flinks"><a href="conta.html">Conta</a><a href="chat.html">Chat</a><a href="encomenda.html">Encomenda</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></p></footer>
-<script src="imagens.js?v=vora4"></script><script src="produtos.js?v=vora4"></script><script src="supabase.js"></script><script src="app.js?v=vora4"></script>
+<script src="hero-video.js?v=vora5"></script><script src="imagens.js?v=vora5"></script><script src="produtos.js?v=vora5"></script><script src="supabase.js"></script><script src="app.js?v=vora5"></script>
 <script>
-grid.innerHTML=window.produtos.slice(1,10).map(card).join('');
+var hv=document.getElementById('heroVideo');hv.src=window.HERO_VIDEO;hv.play().catch(function(){});
+grid.innerHTML=window.produtos.slice(0,10).map(card).join('');
 grid2.innerHTML=window.produtos.slice(10).map(card).join('');
+function desliza(id,dir){var r=document.getElementById(id);r.scrollBy({left:dir*r.clientWidth*.8,behavior:'smooth'})}
 observar();
 </script></body></html>
