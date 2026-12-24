@@ -1,9 +1,9 @@
-
 function enc(){try{return JSON.parse(localStorage.vora_enc||'[]')}catch(e){return[]}}
-function guardarEnc(a){localStorage.vora_enc=JSON.stringify(a);let n=a.reduce((s,i)=>s+i.qty,0);let c=document.getElementById('encCount');if(c)c.textContent=n>0?' ('+n+')':'';}
-function adicionar(id,cor){let a=enc();let k=id+'|'+(cor||'');let f=a.find(i=>i.key===k);if(f)f.qty++;else a.push({key:k,id:id,tam:cor||'',qty:1});guardarEnc(a);let m=document.getElementById('addMsg');if(m)m.textContent='Adicionado à encomenda.';}
+function guardarEnc(a){localStorage.vora_enc=JSON.stringify(a);var n=a.reduce(function(s,i){return s+i.qty},0);var c=document.getElementById('encCount');if(c)c.textContent=n>0?' ('+n+')':'';}
+function adicionar(id,cor){var a=enc();var k=id+'|'+(cor||'');var f=a.find(function(i){return i.key===k});if(f)f.qty++;else a.push({key:k,id:id,tam:cor||'',qty:1});guardarEnc(a);var m=document.getElementById('addMsg');if(m){m.textContent='Adicionado à encomenda.';m.classList.add('show');}}
+function imgSrc(s){return (window.IMG&&window.IMG[s])||s}
 function fmt(v){return Number(v).toLocaleString('pt-PT')+' MT'}
-function card(p){return `<a class="card" href="produto.html?id=${p.id}"><div class="ph"><img referrerpolicy="no-referrer" src="${p.img}" onerror="this.onerror=null;this.src=this.src.split('?')[0]+'?w=480&fm=jpg&q=70'" alt="${p.nome}" loading="lazy"></div><h3>${p.nome}</h3><div class="price">${fmt(p.preco)}</div></a>`}
-document.addEventListener('DOMContentLoaded',()=>guardarEnc(enc()));
-function observar(){let els=document.querySelectorAll('.rv:not(.in)');if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});els.forEach(e=>io.observe(e));}
-document.addEventListener('DOMContentLoaded',()=>observar());
+function card(p,i){return '<a class="row rv" style="transition-delay:'+((i%2)*90)+'ms" href="produto.html?id='+p.id+'"><div class="ph"><img src="'+imgSrc(p.img)+'" alt="'+p.nome+'" loading="lazy"></div><h3>'+p.nome+'</h3><p class="tag">'+p.tag+'</p><div class="rowfoot"><span class="price">'+fmt(p.preco)+'</span><span class="more">Saber mais</span></div></a>'}
+function observar(){var els=document.querySelectorAll('.rv:not(.in)');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -3% 0px'});els.forEach(function(e){io.observe(e)});}
+document.querySelectorAll('img[src^="img/"]').forEach(function(im){im.src=imgSrc(im.getAttribute('src'))});
+document.addEventListener('DOMContentLoaded',function(){guardarEnc(enc());observar();var h=document.querySelector('header');addEventListener('scroll',function(){if(h)h.classList.toggle('scrolled',scrollY>8)},{passive:true});});
