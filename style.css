@@ -107,7 +107,7 @@ label{font-weight:700;font-size:14px}
  section{padding:52px 0}.hero{padding-top:52px}
  .rail,.railhead,.catrow{padding-left:24px;padding-right:24px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+
 
 /* VORA v6 — limpo, branco e escuro, telemóvel inteiro */
 .navbtn{background:#fff;color:#0a0a0a;box-shadow:inset 0 0 0 1.5px #0a0a0a}
@@ -153,3 +153,48 @@ footer{padding:34px 18px 30px}
 .hero video{width:100%;height:100%;display:block;object-fit:cover;object-position:center top;animation:heroIn 1.2s cubic-bezier(.16,.84,.24,1) both}
 @keyframes heroIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
 @media(min-width:820px){.hero{height:calc(100vh - 61px)}}
+
+/* VORA v8 — zoom normal, telemóvel inteiro, animação visível em todo o site */
+.hero{background:#07191d}
+.hero video{object-fit:cover;object-position:center;animation:heroIn 1s cubic-bezier(.16,.84,.24,1) both}
+@media(min-width:760px){.hero{height:min(calc(100vh - 61px),900px)}.hero video{object-fit:contain;background:#07191d}}
+header .logo a{display:inline-block;animation:logoMove 4s ease-in-out infinite}
+@keyframes logoMove{0%,100%{letter-spacing:.26em;transform:translateY(0)}50%{letter-spacing:.34em;transform:translateY(-1px)}}
+.navbtn{animation:btnPulse 3.6s ease-in-out infinite}
+.navbtn.alt{animation-delay:1.8s}
+@keyframes btnPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px);box-shadow:0 9px 20px rgba(0,0,0,.18)}}
+.railhead h2{position:relative;display:inline-block}
+.railhead h2:after{content:"";display:block;height:4px;border-radius:99px;margin-top:7px;background:linear-gradient(90deg,#0a0a0a,#0b8f8a,#d8f651,#0a0a0a);background-size:220% 100%;animation:lineMove 2.8s linear infinite}
+@keyframes lineMove{to{background-position:220% 0}}
+.sub{animation:subIn 1s .15s cubic-bezier(.16,.84,.24,1) both}
+@keyframes subIn{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.arrows button{animation:arrowMove 1.8s ease-in-out infinite}
+.arrows button:last-child{animation-delay:.9s}
+@keyframes arrowMove{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.arrows button:first-child{animation-name:arrowMoveL}
+@keyframes arrowMoveL{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+.js .rv{transform:translateY(58px) scale(.94) rotateX(7deg);transition:opacity .9s cubic-bezier(.16,.84,.24,1),transform .9s cubic-bezier(.16,.84,.24,1)}
+.js .rv.in{opacity:1;transform:none}
+.row.in{animation:cardFloat 4.8s ease-in-out infinite}
+.row.in:nth-child(2n){animation-delay:1.2s}.row.in:nth-child(3n){animation-delay:2.4s}.row.in:nth-child(4n){animation-delay:.6s}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.row img{animation:phoneFloat 4.8s ease-in-out infinite}
+.row:nth-child(2n) img{animation-delay:1.2s}.row:nth-child(3n) img{animation-delay:2.4s}
+@keyframes phoneFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.025)}}
+.row:hover,.row:active{animation-play-state:paused}
+.more{position:relative;overflow:hidden}
+.more:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%);transform:translateX(-130%);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.human h2,.human p,.human .eyebrow{animation:humanText 5s ease-in-out infinite}
+.human p{animation-delay:.7s}
+@keyframes humanText{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.human img{animation:humanZoom 9s ease-in-out infinite alternate}
+@keyframes humanZoom{from{transform:scale(1.02) translateX(-1%)}to{transform:scale(1.13) translateX(1.5%)}}
+footer .logo{animation:logoMove 4s ease-in-out infinite}
+.flinks a{display:inline-block;transition:transform .3s,color .3s}
+.flinks a:hover{transform:translateY(-3px);color:#d8f651}
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 25%,rgba(255,255,255,.45) 50%,transparent 75%);transform:translateX(-130%);animation:shine 3.8s ease-in-out infinite}
+.prod .main{animation:prodFloat 5s ease-in-out infinite}
+@keyframes prodFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.025)}}
+.rail,.list{scroll-snap-type:x proximity}
